@@ -152,7 +152,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `id` | string |  |
 | `url` | string |  |
 | `body` | string |  |
-| `image` | object |  |
+| `image` | null |  |
 | `title` | string |  |
 | `company` | string |  |
 | `dateline` | string |  |
@@ -281,7 +281,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[]` | object[] |  |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
-| `results[].image` | object |  |
+| `results[].image` | null |  |
 | `results[].title` | string |  |
 | `results[].company` | string |  |
 | `results[].summary` | string |  |
