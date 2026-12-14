@@ -11,7 +11,7 @@ The **Piloterr PR Newswire Scraper API** lets you extract public data from PR Ne
 - **PR Newswire Article API** — Read one PR Newswire press release from its URL.
 - **PR Newswire Search API** — Search PR Newswire press releases by keyword or by a news-search URL.
 
-Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
+Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
@@ -310,11 +310,11 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 
 ## Practical use cases
 
-- **Price monitoring** — Track prices, promotions and availability over time to react to competitors.
-- **Assortment & catalog tracking** — Follow new products, delisted items and category changes.
-- **Competitor analysis** — Benchmark ranges, brands and positioning across retailers.
-- **Product research** — Spot best-sellers and trends from search results.
-- **Catalog enrichment** — Pull titles, images and attributes into your PIM or marketplace listings.
+- **Media monitoring** — Track mentions of your brand, competitors or topics as soon as stories are published.
+- **News aggregation** — Build feeds and digests from front pages, sections and keyword searches.
+- **NLP & sentiment analysis** — Run classification, entity extraction or sentiment models on clean article text.
+- **Market intelligence** — Follow sector news for research, alerts and reports.
+- **LLM grounding** — Feed AI agents and RAG pipelines with fresh, structured articles.
 
 ## Why Piloterr?
 
@@ -328,7 +328,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 
 ### Is it legal to scrape PR Newswire?
 
-Collecting publicly available data is generally allowed in many jurisdictions, but rules depend on your country, the data you collect and how you use it. Avoid personal data unless you have a lawful basis, respect the website's terms where they apply, and get legal advice for your specific use case. This is not legal advice.
+Collecting publicly available data is generally allowed in many jurisdictions, but rules depend on your country, the data you collect and how you use it. Avoid personal data unless you have a lawful basis, respect the website's terms where they apply, and get legal advice for your specific use case. This is not legal advice. Article text is usually protected by copyright: monitoring headlines and links is common, but republishing full articles generally requires the publisher's permission.
 
 ### Do I need proxies or a headless browser?
 
@@ -368,12 +368,12 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
-- [Jobs Scraper API](https://github.com/piloterr/jobs-scraper)
-- [About You Scraper API](https://github.com/piloterr/aboutyou-scraper)
-- [Action Scraper API](https://github.com/piloterr/action-scraper)
-- [Adidas Scraper API](https://github.com/piloterr/adidas-scraper)
-- [Aeromotors Scraper API](https://github.com/piloterr/aeromotors-scraper)
-- [Aldi Scraper API](https://github.com/piloterr/aldi-scraper)
+- [20 Minutes Scraper API](https://github.com/piloterr/20minutes-scraper)
+- [ABC News Australia Scraper API](https://github.com/piloterr/abcnetau-scraper)
+- [Actu-Environnement Scraper API](https://github.com/piloterr/actuenvironnement-scraper)
+- [Al Jazeera Scraper API](https://github.com/piloterr/aljazeera-scraper)
+- [Al-Monitor Scraper API](https://github.com/piloterr/almonitor-scraper)
+- [Ars Technica Scraper API](https://github.com/piloterr/arstechnica-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
