@@ -15,8 +15,8 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [PR Newswire Article API](#pr-newswire-article-api) | `/v2/prnewswire/article` | 1 | Read one PR Newswire press release from its URL. |
-| [PR Newswire Search API](#pr-newswire-search-api) | `/v2/prnewswire/search` | 1 | Search PR Newswire press releases by keyword or by a news-search URL. |
+| [PR Newswire Article API](#pr-newswire-article-api) | `/v2/prnewswire/article` | 100 | Read one PR Newswire press release from its URL. |
+| [PR Newswire Search API](#pr-newswire-search-api) | `/v2/prnewswire/search` | 100 | Search PR Newswire press releases by keyword or by a news-search URL. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one PR Newswire press release from its URL.
 
-`GET | POST https://api.piloterr.com/v2/prnewswire/article` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/prnewswire/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -167,7 +167,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search PR Newswire press releases by keyword or by a news-search URL.
 
-`GET | POST https://api.piloterr.com/v2/prnewswire/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/prnewswire/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -336,7 +336,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/prnewswire/article` **1**, `/v2/prnewswire/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/prnewswire/article` **100**, `/v2/prnewswire/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the PR Newswire API return?
 
