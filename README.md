@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="PR Newswire Scraper API by Piloterr – scrape PR Newswire data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=prnewswire-scraper"><img src="images/banner.png" alt="PR Newswire Scraper API by Piloterr – scrape PR Newswire data as JSON" width="100%"></a>
 </p>
 
 # PR Newswire Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=prnewswire-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr PR Newswire Scraper API** lets you extract public data from PR Newswire as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **PR Newswire Article API** — Read one PR Newswire press release from its URL.
-- **PR Newswire Search API** — Search PR Newswire press releases by keyword or by a news-search URL.
+- **PR Newswire Article API** — Read one PR Newswire press release from its URL: headline, dates, dateline, issuing company, lead picture and the full text of the release.
+- **PR Newswire Search API** — Search PR Newswire press releases by keyword or search URL: title, date, snippet, image, company and paging.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [PR Newswire Article API](#pr-newswire-article-api) | `/v2/prnewswire/article` | 100 | Read one PR Newswire press release from its URL. |
-| [PR Newswire Search API](#pr-newswire-search-api) | `/v2/prnewswire/search` | 100 | Search PR Newswire press releases by keyword or by a news-search URL. |
+| [PR Newswire Article API](#pr-newswire-article-api) | `/v2/prnewswire/article` | 100 | Read one PR Newswire press release from its URL |
+| [PR Newswire Search API](#pr-newswire-search-api) | `/v2/prnewswire/search` | 100 | Search PR Newswire press releases by keyword or search URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=prnewswire-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## PR Newswire Article API
 
-Read one PR Newswire press release from its URL.
+Read one PR Newswire press release from its URL: headline, dates, dateline, issuing company, lead picture and the full text of the release.
 
 `GET | POST https://api.piloterr.com/v2/prnewswire/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one PR Newswire press release from its URL.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. PR Newswire release URL, for example https://www.prnewswire.com/news-releases/pumpkin-awarded-11-000-in-donations-to-veterinary-clinics-for-cost-of-care-education-302924942.html. A keyword is rejected. |
+| `query` | string | ✅ | URL of one press release on prnewswire.com (path /news-releases/ ending in the release number and .html). A keyword or a search URL is rejected. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/prnewswire/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.prnewswire.com/news-releases/pumpkin-awarded-11-000-in-donations-to-veterinary-clinics-for-cost-of-care-education-302924942.html",
+        "query": "https://www.prnewswire.com/news-releases/entering-into-exclusive-negotiations-with-pigment-shareholders-sap-to-acquire-pigment-to-deliver-autonomous-enterprise-planning-302973412.html",
     },
     timeout=120,
 )
@@ -85,7 +85,7 @@ type PrNewswireArticle = {
   id?: string;
   url?: string;
   body?: string;
-  image?: unknown;
+  image?: string;
   title?: string;
   company?: string;
   dateline?: string;
@@ -98,7 +98,7 @@ type PrNewswireArticle = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.prnewswire.com/news-releases/pumpkin-awarded-11-000-in-donations-to-veterinary-clinics-for-cost-of-care-education-302924942.html",
+  "query": "https://www.prnewswire.com/news-releases/entering-into-exclusive-negotiations-with-pigment-shareholders-sap-to-acquire-pigment-to-deliver-autonomous-enterprise-planning-302973412.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/prnewswire/article?${params}`, {
@@ -119,7 +119,7 @@ POST https://api.piloterr.com/v2/prnewswire/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.prnewswire.com/news-releases/pumpkin-awarded-11-000-in-donations-to-veterinary-clinics-for-cost-of-care-education-302924942.html"}
+{"query": "https://www.prnewswire.com/news-releases/entering-into-exclusive-negotiations-with-pigment-shareholders-sap-to-acquire-pigment-to-deliver-autonomous-enterprise-planning-302973412.html"}
 ```
 </details>
 
@@ -129,19 +129,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "302924942",
-  "url": "https://www.prnewswire.com/news-releases/pumpkin-awarded-11-000-in-donations-to-veterinary-clinics-for-cost-of-care-education-302924942.html",
-  "body": "NEW YORK , Oct. 30, 2026 /PRNewswire/ -- Pumpkin Pet Insurance is rewarding 11 veterinary clinics with $1,000 to support angel funds that…",
-  "image": null,
-  "title": "Pumpkin awarded $11,000 in donations to veterinary clinics for cost-of-care education",
-  "company": "Pumpkin Pet Insurance",
-  "dateline": "NEW YORK",
-  "keywords": "Pumpkin Pet Insurance",
-  "company_url": "https://www.prnewswire.com/news/pumpkin-pet-insurance/",
-  "description": "/PRNewswire/ -- Pumpkin Pet Insurance is rewarding 11 veterinary clinics with $1,000 to support angel funds that help pets access care th…",
-  "published_at": "Oct 30, 2026, 09:06 ET",
-  "updated_at_iso": "2026-10-30T13:07:53Z",
-  "published_at_iso": "2026-10-30T13:06:00Z"
+  "id": "302973412",
+  "url": "https://www.prnewswire.com/news-releases/entering-into-exclusive-negotiations-with-pigment-shareholders-sap-to-acquire-pigment-to-deliver…",
+  "body": "WALLDORF, Germany and PARIS , Dec. 22, 2026 /PRNewswire/ -- SAP SE (NYSE: SAP ) and Pigment today announced they have entered exclusive d…",
+  "image": "https://mmx.prnewswire.com/media/MS1166500/SAP-logo.jpg?id=OA3141606&p=facebook",
+  "title": "Entering into Exclusive Negotiations with Pigment Shareholders: SAP to Acquire Pigment to Deliver Autonomous Enterprise Planning",
+  "company": "SAP SE",
+  "dateline": "WALLDORF, Germany and PARIS",
+  "keywords": "SAP SE",
+  "company_url": "https://www.prnewswire.com/news/sap-se/",
+  "description": "/PRNewswire/ -- SAP SE (NYSE: SAP) and Pigment today announced they have entered exclusive discussions for SAP to acquire Pigment, an AI-…",
+  "published_at": "Dec 22, 2026, 02:30 ET",
+  "updated_at_iso": "2026-12-22T07:30:17Z",
+  "published_at_iso": "2026-12-22T07:30:00Z"
 }
 ```
 
@@ -149,23 +149,23 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `body` | string |  |
-| `image` | null |  |
-| `title` | string |  |
-| `company` | string |  |
-| `dateline` | string |  |
-| `keywords` | string |  |
-| `company_url` | string |  |
-| `description` | string |  |
-| `published_at` | string |  |
-| `updated_at_iso` | string |  |
-| `published_at_iso` | string |  |
+| `id` | string | Release number taken from the URL. |
+| `url` | string | Canonical URL of the release. |
+| `body` | string | Text of the release, paragraphs separated by a blank line. |
+| `image` | string | URL of the lead picture. |
+| `title` | string | Headline. |
+| `company` | string | Organisation that issued the release. |
+| `dateline` | string | Place named at the start of the release. |
+| `keywords` | string | Keywords declared by the page. |
+| `company_url` | string | PR Newswire page of that organisation. |
+| `description` | string | Short summary the page gives to search engines. |
+| `published_at` | string | Publication time as printed on the page. |
+| `updated_at_iso` | string | Last change in ISO 8601. |
+| `published_at_iso` | string | Publication time in ISO 8601. |
 
 ## PR Newswire Search API
 
-Search PR Newswire press releases by keyword or by a news-search URL.
+Search PR Newswire press releases by keyword or search URL: title, date, snippet, image, company and paging.
 
 `GET | POST https://api.piloterr.com/v2/prnewswire/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -173,8 +173,8 @@ Search PR Newswire press releases by keyword or by a news-search URL.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. Keyword, for example apple, or a PR Newswire news-search URL such as https://www.prnewswire.com/search/news/?keyword=apple. A release URL is rejected. |
-| `page` | number | — | Optional. Page number starting at 1. Example: 2. Omitted means page 1. A page already present in a search URL is kept when this is omitted or 1. |
+| `query` | string | ✅ | Keyword, or a prnewswire.com URL whose path contains /search/. A release URL is rejected. |
+| `page` | number | — | Page number, a whole number from 1. When it is 1 or omitted, a page already in a search URL is kept. |
 
 ### Python example
 
@@ -204,7 +204,7 @@ type PrNewswireSearch = {
   results?: {
     id?: string;
     url?: string;
-    image?: unknown;
+    image?: string;
     title?: string;
     company?: string;
     summary?: string;
@@ -254,22 +254,32 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "302924942",
-      "url": "https://www.prnewswire.com/news-releases/pumpkin-awarded-11-000-in-donations-to-veterinary-clinics-for-cost-of-care-education-302924942.html",
-      "image": null,
-      "title": "Pumpkin awarded $11,000 in donations to veterinary clinics for cost-of-care education",
-      "company": "Pumpkin Pet Insurance",
-      "summary": "Small Animal Hospital of PA (PA) – donating to Peaceable KingdomBrilliant Veterinary Care (NY) – donating to Frankie's Feline Fund and Bi…",
-      "company_url": "https://www.prnewswire.com/news/pumpkin-pet-insurance/",
-      "published_at": "Oct 30, 2026, 09:06 ET"
+      "id": "302975320",
+      "url": "https://www.prnewswire.com/news-releases/intersignals-braid-2-5-preview-lets-users-test-whether-ai-echoes-their-opinions-302975320.html",
+      "image": "https://mmx.prnewswire.com/media/MS2058819/Intersignal-Image.jpg?id=OA3144740",
+      "title": "Intersignal's Braid 2.5 Preview Lets Users Test Whether AI Echoes Their Opinions",
+      "company": "Intersignal",
+      "summary": "Fla., Dec. 28, 2026 /PRNewswire/ -- Intersignal LLC today announced the Braid 2.5 Preview for Macs with Apple silicon. With a new feature…",
+      "company_url": "https://www.prnewswire.com/news/intersignal/",
+      "published_at": "Dec 28, 2026, 08:52 ET"
+    },
+    {
+      "id": "302975040",
+      "url": "https://www.prnewswire.com/news-releases/100-days-until-the-salt-lake-temple-celebration-begins-302975040.html",
+      "image": "https://mmx.prnewswire.com/media/MS2058635/100-day-4.jpg?id=OA3144398",
+      "title": "100 Days Until the Salt Lake Temple Celebration Begins",
+      "company": "The Church of Jesus Christ of Latter-day Saints",
+      "summary": "TempleSquare.org or through the Temple Square app for Apple and Android devicesOther ways to participate: Activities that do not require …",
+      "company_url": "https://www.prnewswire.com/news/the-church-of-jesus-christ-of-latter__day-saints/",
+      "published_at": "Dec 26, 2026, 16:26 ET"
     }
   ],
   "pagination": {
     "next": "https://www.prnewswire.com/search/news/?keyword=apple&pagesize=25&page=2",
     "page": 1,
     "per_page": 25,
-    "total_pages": 60,
-    "total_results": 1492
+    "total_pages": 138,
+    "total_results": 3433
   }
 }
 ```
@@ -278,16 +288,16 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Releases of the page: id, url, title, published_at, summary, image, company, company_url. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
-| `results[].image` | null |  |
+| `results[].image` | string |  |
 | `results[].title` | string |  |
 | `results[].company` | string |  |
 | `results[].summary` | string |  |
 | `results[].company_url` | string |  |
 | `results[].published_at` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next (URL of the next page, or null). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -321,7 +331,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — PR Newswire plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — PR Newswire plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=prnewswire-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -337,7 +347,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/prnewswire/article` **100**, `/v2/prnewswire/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/prnewswire/article` **100**, `/v2/prnewswire/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=prnewswire-scraper) for plans.
 
 ### What data does the PR Newswire API return?
 
@@ -380,20 +390,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=prnewswire-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=prnewswire-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=prnewswire-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=prnewswire-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>PR Newswire is a trademark of its respective owner. This repository is not affiliated with or endorsed by PR Newswire. Examples are released under the MIT license.</sub>
